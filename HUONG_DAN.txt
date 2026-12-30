@@ -1,0 +1,7 @@
+HỘI XUÂN – SẮC TẾT VIỆT NAM (PUTO EDU)
+=====================================
+Hướng dẫn sử dụng:
+1. Giải nén file ZIP này ra một thư mục.
+2. Mở file index.html bằng trình duyệt Chrome, Edge hoặc Cốc Cốc.
+3. Toàn bộ 32 hình ảnh của bạn đã được đóng gói sẵn trong thư mục assets/ — không cần chép thêm gì cả!
+4. Để thêm/sửa câu hỏi, nhấn nút bánh răng (Cài đặt) ở góc trên bên phải màn hình.

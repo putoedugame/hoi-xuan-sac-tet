@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hội Xuân – Sắc Tết Việt Nam | Puto Edu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header id="top-bar" class="top-bar hidden">
+    <div class="top-left">
+      <button class="img-btn" onclick="Game.goBack()" title="Quay lại">
+        <img src="assets/btn_back.png" alt="Quay lại">
+      </button>
+      <button class="img-btn" onclick="Game.goHomeConfirm()" title="Trang chủ">
+        <img src="assets/btn_home.png" alt="Trang chủ">
+      </button>
+    </div>
+    <div class="top-center">
+      <div class="score-bar-wrap">
+        <img src="assets/ui_score.png" alt="Thanh điểm" class="score-bar-bg">
+        <span id="hud-score" class="hud-score-text">0 điểm</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="pill-btn" id="btn-sound" onclick="AudioFX.toggle()" title="Bật/Tắt âm thanh">🔊</button>
+      <button class="img-btn" onclick="Game.openHelp()" title="Hướng dẫn">
+        <img src="assets/btn_help.png" alt="Hướng dẫn">
+      </button>
+      <button class="img-btn" onclick="Game.openAdmin()" title="Quản trị câu hỏi">
+        <img src="assets/btn_settings.png" alt="Cài đặt">
+      </button>
+    </div>
+  </header>
+
+  <!-- S00: TRANG CHỦ -->
+  <section id="screen-home" class="screen active" style="background-image: url('assets/bg_select.png');">
+    <div class="overlay-soft"></div>
+    <div class="home-content">
+      <div class="title-badge">
+        <div class="brand-tag">PUTO EDU • TRÒ CHƠI GIÁO DỤC TẾT</div>
+        <h1>HỘI XUÂN<br><span>SẮC TẾT VIỆT NAM</span></h1>
+        <p class="subtitle">5 Trò Chơi Dân Gian • Học Mà Chơi • Rộn Ràng Đón Tết</p>
+      </div>
+
+      <div class="home-stage">
+        <img src="assets/char_ong_do.png" alt="Ông đồ" class="home-char char-ong-do sprite">
+        <img src="assets/char_pair.png" alt="Minh và Hoa" class="home-char char-pair sprite">
+        <img src="assets/char_lixi.png" alt="Bao lì xì" class="home-char char-lixi sprite">
+      </div>
+
+      <div class="home-actions">
+        <button class="start-cta" onclick="Game.showScreen('screen-select')">
+          <img src="assets/btn_play.png" alt="Bắt đầu">
+          <span>BẮT ĐẦU CHƠI</span>
+        </button>
+        <div class="home-sub-actions">
+          <button class="sub-btn" onclick="Game.startMarathon()">🏆 Chơi Liên Hoàn (5 Trò)</button>
+          <button class="sub-btn" onclick="Game.openAdmin()">⚙️ Quản Trị Câu Hỏi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S02: CHỌN TRÒ CHƠI -->
+  <section id="screen-select" class="screen" style="background-image: url('assets/bg_select.png');">
+    <div class="overlay-soft"></div>
+    <div class="select-wrap">
+      <h2 class="section-title">CHỌN TRÒ CHƠI DÂN GIAN</h2>
+      <div class="mode-toggle">
+        <label><input type="radio" name="playMode" value="solo" checked> Cá nhân (1 đội)</label>
+        <label><input type="radio" name="playMode" value="duo"> Thi đấu 2 đội (Đội Đỏ vs Đội Xanh)</label>
+      </div>
+      <div class="game-grid">
+        <div class="game-card" onclick="Game.selectGame('SWING')">
+          <div class="card-thumb" style="background-image: url('assets/bg_swing.png');">
+            <img src="assets/prop_swing.png" alt="Đu xuân" class="card-prop sprite">
+          </div>
+          <h3>1. Hội Đu Xuân</h3>
+          <p>Trả lời đúng để đu lên cao đón cờ hội</p>
+        </div>
+        <div class="game-card" onclick="Game.selectGame('CON')">
+          <div class="card-thumb" style="background-image: url('assets/bg_con.png');">
+            <img src="assets/prop_con.png" alt="Quả còn" class="card-prop sprite">
+          </div>
+          <h3>2. Ném Còn Đón Lộc</h3>
+          <p>Ném quả còn xuyên vòng trên cây nêu</p>
+        </div>
+        <div class="game-card" onclick="Game.selectGame('CHESS')">
+          <div class="card-thumb" style="background-image: url('assets/bg_chess.png');">
+            <img src="assets/prop_chess.png" alt="Cờ người" class="card-prop sprite">
+          </div>
+          <h3>3. Cờ Người Thông Minh</h3>
+          <p>Đưa quân cờ đỏ – vàng tiến về đích</p>
+        </div>
+        <div class="game-card" onclick="Game.selectGame('TUG')">
+          <div class="card-thumb" style="background-image: url('assets/bg_tug.png');">
+            <img src="assets/prop_rope.png" alt="Kéo co" class="card-prop sprite">
+          </div>
+          <h3>4. Kéo Co Đầu Xuân</h3>
+          <p>Hai đội thi kéo dây về phía mình</p>
+        </div>
+        <div class="game-card" onclick="Game.selectGame('POT')">
+          <div class="card-thumb" style="background-image: url('assets/bg_pot.png');">
+            <img src="assets/prop_pot.png" alt="Đập niêu" class="card-prop sprite">
+          </div>
+          <h3>5. Đập Niêu Săn Lì Xì</h3>
+          <p>Chọn niêu, trả lời đúng nhận bao lì xì</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S04: MÀN CHƠI -->
+  <section id="screen-play" class="screen">
+    <div class="play-bg" id="play-bg"></div>
+    <div class="play-layout">
+      <div class="stage-area" id="stage-area">
+        <div class="stage-header">
+          <span id="stage-game-name" class="badge-gold">HỘI ĐU XUÂN</span>
+          <span id="stage-progress" class="badge-red">Câu 1 / 5</span>
+          <span id="stage-turn" class="badge-blue hidden">Lượt: Đội Đỏ</span>
+          <span id="stage-timer" class="badge-timer">⏱ 20s</span>
+        </div>
+        <div id="stage-visual" class="stage-visual"></div>
+      </div>
+
+      <div class="quiz-area">
+        <div class="question-frame">
+          <img src="assets/ui_question.png" alt="Khung câu hỏi" class="frame-bg">
+          <div class="question-content">
+            <div id="question-text" class="question-text">Đang tải câu hỏi...</div>
+            <div id="hint-text" class="hint-text hidden"></div>
+          </div>
+        </div>
+
+        <div class="answer-frame">
+          <img src="assets/ui_answer.png" alt="Khung trả lời" class="frame-bg">
+          <div class="answer-content">
+            <input type="text" id="answer-input" placeholder="Nhập câu trả lời của con..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="quiz-controls">
+          <button class="action-btn btn-submit" onclick="Game.submitAnswer()">✅ GỬI ĐÁP ÁN</button>
+          <button class="action-btn btn-hint" onclick="Game.showHint()">💡 GỢI Ý</button>
+          <button class="action-btn btn-mic" onclick="Game.startVoice()">🎤 NÓI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S05: POPUP ĐÚNG / SAI -->
+  <div id="popup-modal" class="modal hidden">
+    <div class="modal-card">
+      <img id="popup-bg" src="assets/popup_win.png" alt="Kết quả" class="popup-bg">
+      <div class="popup-inner">
+        <h2 id="popup-title">CHÍNH XÁC!</h2>
+        <p id="popup-msg">Giỏi quá! Con nhận được +10 điểm!</p>
+        <div class="popup-char-wrap">
+          <img id="popup-char" src="assets/char_minh_win.png" alt="Nhân vật" class="sprite popup-char">
+        </div>
+        <button class="img-btn popup-next-btn" onclick="Game.nextQuestion()">
+          <img src="assets/btn_next.png" alt="Tiếp theo">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S06 / S07: MÀN TỔNG KẾT -->
+  <section id="screen-result" class="screen" style="background-image: url('assets/bg_result.png');">
+    <div class="result-overlay">
+      <div class="result-box">
+        <h2 id="result-title">CHÚC MỪNG HOÀN THÀNH!</h2>
+        <div class="result-stats">
+          <div class="stat-item"><span class="stat-label">Số câu đúng</span><strong id="res-correct">0/0</strong></div>
+          <div class="stat-item"><span class="stat-label">Tổng điểm</span><strong id="res-score">0</strong></div>
+          <div class="stat-item"><span class="stat-label">Lì xì nhận được</span><strong id="res-lixi">+0</strong></div>
+        </div>
+        <p id="res-badge" class="badge-result">Huy hiệu: Bé Chăm Ngoan</p>
+        <div class="result-actions">
+          <button class="img-btn big-btn" onclick="Game.replayCurrent()" title="Chơi lại">
+            <img src="assets/btn_replay.png" alt="Chơi lại">
+          </button>
+          <button class="img-btn big-btn" onclick="Game.continueAfterResult()" title="Tiếp theo">
+            <img src="assets/btn_next.png" alt="Tiếp theo">
+          </button>
+          <button class="img-btn big-btn" onclick="Game.showScreen('screen-home')" title="Trang chủ">
+            <img src="assets/btn_home.png" alt="Trang chủ">
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A00: QUẢN TRỊ CÂU HỎI -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2>⚙️ QUẢN TRỊ NGÂN HÀNG CÂU HỎI</h2>
+        <button class="img-btn" onclick="Game.closeAdmin()" title="Đóng">
+          <img src="assets/btn_exit.png" alt="Đóng">
+        </button>
+      </div>
+      <div class="admin-body">
+        <div class="admin-form">
+          <select id="adm-game">
+            <option value="SWING">1. Hội Đu Xuân</option>
+            <option value="CON">2. Ném Còn Đón Lộc</option>
+            <option value="CHESS">3. Cờ Người Thông Minh</option>
+            <option value="TUG">4. Kéo Co Đầu Xuân</option>
+            <option value="POT">5. Đập Niêu Săn Lì Xì</option>
+          </select>
+          <input type="text" id="adm-q" placeholder="Nội dung câu hỏi...">
+          <input type="text" id="adm-a" placeholder="Đáp án đúng (cách nhau bởi dấu ; nếu có nhiều đáp án)">
+          <input type="text" id="adm-hint" placeholder="Gợi ý (không bắt buộc)">
+          <button class="action-btn btn-submit" onclick="Game.addQuestion()">➕ Thêm Câu Hỏi</button>
+        </div>
+        <div class="admin-tools">
+          <button class="sub-btn" onclick="Game.exportJSON()">💾 Xuất JSON</button>
+          <button class="sub-btn" onclick="Game.resetDefaultQuestions()">🔄 Khôi Phục Mặc Định</button>
+        </div>
+        <div id="admin-list" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HƯỚNG DẪN -->
+  <div id="help-modal" class="modal hidden">
+    <div class="admin-panel help-panel">
+      <div class="admin-header">
+        <h2>❓ HƯỚNG DẪN CHƠI</h2>
+        <button class="img-btn" onclick="Game.closeHelp()"><img src="assets/btn_exit.png" alt="Đóng"></button>
+      </div>
+      <div class="help-content">
+        <p>• Chọn 1 trong 5 trò chơi dân gian hoặc nhấn <strong>Chơi Liên Hoàn</strong> để trải nghiệm cả 5 trò.</p>
+        <p>• Nhập câu trả lời vào ô rồi bấm <strong>GỬI ĐÁP ÁN</strong> (hoặc bấm phím Enter).</p>
+        <p>• Có thể bấm nút <strong>🎤 NÓI</strong> để trả lời bằng giọng nói (trình duyệt Chrome/Edge).</p>
+        <p>• Giáo viên bấm nút <strong>⚙️</strong> ở góc phải để thêm/xóa câu hỏi riêng của lớp.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
